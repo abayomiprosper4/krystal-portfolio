@@ -1,26 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 4.7%;
+    --foreground: 240 5% 96%;
+    --card: 0 0% 7%;
+    --card-foreground: 240 5% 96%;
+    --primary: 43 55% 56%;
+    --border: 0 0% 18%;
+    --radius: 0.625rem;
+    
+    --gold: #C9A45C;
+    --gold-light: #D4AF37;
+    --gold-dark: #A68B4B;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+  
+  body {
+    background-color: #0B0B0D;
+    color: #F4F4F5;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  
+/* Grouping classes instead of using @apply on custom classes */
+.glass-card, 
+.glass-card-hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  @apply backdrop-blur-xl rounded-[22px];
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  transition: all 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(201, 164, 92, 0.4);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(201, 164, 92, 0.1);
+}
+
+.text-gradient-gold {
+  @apply bg-gradient-to-r from-[#C9A45C] via-[#D4AF37] to-[#C9A45C] bg-clip-text text-transparent;
+}
+
+.btn-gold {
+  @apply relative overflow-hidden bg-[#C9A45C] text-[#0B0B0D] font-semibold px-8 py-4 rounded-full transition-all duration-300;
+}
+
+.btn-gold:hover {
+  background-color: #D4AF37;
+  box-shadow: 0 8px 30px rgba(201, 164, 92, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  @apply relative border border-white/20 text-white px-8 py-4 rounded-full transition-all duration-300;
+}
+
+.btn-outline:hover {
+  border-color: #C9A45C;
+  color: #C9A45C;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
