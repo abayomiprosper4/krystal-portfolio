@@ -47,9 +47,8 @@ export function About() {
           >
             <div className="aspect-3/4 rounded-4xl overflow-hidden relative">
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent z-10" />
-              {/* Fallback image, ideally a real portrait */}
               <Image 
-                src="/profilepic.png" 
+                src="/krystal-img.jpeg" 
                 alt="Adeshola John" 
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

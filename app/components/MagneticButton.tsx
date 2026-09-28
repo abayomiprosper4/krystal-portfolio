@@ -13,7 +13,7 @@ interface MagneticButtonProps {
 export function MagneticButton({
   children,
   className = '',
-  strength = 0.3,
+  strength = 1.5,
   variant = 'gold',
   onClick,
 }: MagneticButtonProps) {
@@ -42,7 +42,7 @@ export function MagneticButton({
       gsap.to(button, {
         x: 0,
         y: 0,
-        duration: 0.5,
+        duration: 0.2,
         ease: 'elastic.out(1, 0.3)',
       });
     };

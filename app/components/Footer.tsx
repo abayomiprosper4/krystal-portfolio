@@ -10,6 +10,7 @@ import { GlassCard } from '../components/GlassCard';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/Textarea';
 import { Mail, Calendar, Send, CheckCircle, MapPin } from 'lucide-react';
+import Image from 'next/image';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -151,7 +152,7 @@ export function Footer() {
             <h2 className="font-heading font-black text-section text-white mb-4">
               GET IN <span className="text-amber-500">TOUCH</span>
             </h2>
-            <p className="text-text-secondary mb-8">Fill this out. I reply within 24 hours.</p>
+            <p className="text-text-secondary mb-8">Let&apos;s build something great together.</p>
 
             <GlassCard className="p-8">
               {isSubmitted ? (
@@ -209,10 +210,9 @@ export function Footer() {
                 </div>
                 <div>
                   <h4 className="font-heading font-bold text-white mb-1">Availability</h4>
-                  <p className="text-text-secondary">Booking 2 weeks ahead</p>
                   <div className="flex items-center gap-2 mt-2">
                     <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-green-500 text-sm">Currently accepting projects</span>
+                    <span className="text-green-500 text-base">Currently accepting projects</span>
                   </div>
                 </div>
               </div>
@@ -228,14 +228,21 @@ export function Footer() {
             </div>
 
             <GlassCard className="mt-12 p-6">
-              <blockquote className="text-text-secondary italic mb-4">
-                &quot;Working with Kristal transformed our brand presence.&quot;
+              <blockquote className="text-2xl italic mb-4">
+                &quot;Working with Kristal greatly transformed our brand presence.&quot;
               </blockquote>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center"><span className="text-gold font-bold text-sm">VO</span></div>
+                <div className="w-32 h-32 rounded-full bg-gold/20 flex items-center justify-center">
+                <Image
+                  src="/vo.png"
+                  alt="Victor Odumuyiwa"
+                  width={140}
+                  height={140}
+                  className="rounded-full"
+                ></Image></div>
                 <div>
                   <p className="text-white font-medium">Victor Odumuyiwa</p>
-                  <p className="text-text-secondary text-sm">Director NITHUB</p>
+                  <p className="text-text-secondary text-sm">Director, NITHUB UNILAG</p>
                 </div>
               </div>
             </GlassCard>
@@ -245,11 +252,11 @@ export function Footer() {
         <footer className="mt-20 pt-8 border-t border-white/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-gold">KRISTAL</span>
+              <span className="text-orange-400">KRISTAL</span>
               <span className="text-text-secondary">|</span>
               <span className="text-text-secondary text-sm">Digital Strategy & Creative Direction</span>
             </div>
-            <p className="text-text-secondary text-sm">&copy; {new Date().getFullYear()} The Big Kristal. All rights reserved.</p>
+            <p className="text-text-secondary font-light text-sm">&copy; {new Date().getFullYear()} The Big Kristal. All rights reserved.</p>
           </div>
         </footer>
       </div>
